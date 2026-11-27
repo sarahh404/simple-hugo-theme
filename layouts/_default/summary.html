@@ -1,0 +1,9 @@
+<article>
+    <p><a href="{{ .Permalink }}">{{ .Title }}</a> / <time>{{ .Date.Format "2006-01-02 15:04:05" }}</time></p>
+	<div>
+		{{ .Summary }}
+		{{ if .Truncated }}
+			<a href="{{ .Permalink }}">Read more...</a>
+		{{ end }}
+	</div>
+</article>
