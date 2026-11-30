@@ -13,8 +13,12 @@
     content="{{ with .Description }}{{ . }}{{ else }}{{ with .Summary }}{{ . }}{{ else }}{{ .Site.Params.description }}{{end }}{{ end }} "
   />
   <link rel="canonical" href="{{ .Permalink }}" />
-  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/styles.css?v=13" />
   {{if (isset .Site.Params "gravatar")}}
-  <link rel="icon" type="image/png" href="https://www.gravatar.com/avatar/{{ md5 .Site.Params.gravatar }}?s=16">
+  <link
+    rel="icon"
+    type="image/png"
+    href="https://www.gravatar.com/avatar/{{ md5 .Site.Params.gravatar }}?s=16"
+  />
   {{end}}
 </head>

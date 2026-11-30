@@ -1,13 +1,25 @@
-<header class="flex">
-  {{if (isset .Site.Params "gravatar")}}
-  <img
-    src="https://www.gravatar.com/avatar/{{ md5 .Site.Params.gravatar }}?s=100"
-  />
-  {{end}}
-  <nav>
-    <h1>{{ .Site.Title }}</h1>
+<header class="site-header">
+  <a class="site-brand" href="{{ .Site.Home.RelPermalink }}">
+    {{ if (isset .Site.Params "gravatar") }}
+    <img
+      class="site-avatar"
+      src="https://www.gravatar.com/avatar/{{ md5 .Site.Params.gravatar }}?s=100"
+      alt=""
+      width="68"
+      height="68"
+    />
+    {{ end }}
+    <span class="site-title">{{ .Site.Title }}</span>
+  </a>
+  <nav class="site-nav" aria-label="Main navigation">
+    {{ $currentPage := $ }}
     {{ range .Site.Menus.main }}
-    <a href="{{ .URL }}" title="{{ .Title }}">{{- .Name -}}</a>
+    {{ $isCurrent := or (eq $currentPage.RelPermalink .URL) (and (ne .URL "/") (strings.HasPrefix $currentPage.RelPermalink .URL)) }}
+    <a
+      href="{{ .URL }}"
+      title="{{ .Title }}"
+      {{ if $isCurrent }}class="is-current" aria-current="location"{{ end }}
+    >{{- .Name -}}</a>
     {{ end }}
   </nav>
 </header>

@@ -1,0 +1,39 @@
+{{- $src := .Destination | safeURL -}}
+{{- $loading := "lazy" -}}
+{{- if eq .Ordinal 0 -}}
+  {{- $loading = "eager" -}}
+{{- end -}}
+{{- if .IsBlock }}
+<figure class="post-figure">
+  <a
+    class="post-image-link"
+    href="{{ $src }}"
+    aria-label="Open full-size image: {{ .PlainText }}"
+  >
+    <img
+      src="{{ $src }}"
+      alt="{{ .PlainText }}"
+      loading="{{ $loading }}"
+      decoding="async"
+      {{ with .Attributes.width }}width="{{ . }}"{{ end }}
+      {{ with .Attributes.height }}height="{{ . }}"{{ end }}
+    />
+  </a>
+  {{ with .Title }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>
+{{- else -}}
+<a
+  class="post-image-link"
+  href="{{ $src }}"
+  aria-label="Open full-size image: {{ .PlainText }}"
+>
+  <img
+    src="{{ $src }}"
+    alt="{{ .PlainText }}"
+    loading="{{ $loading }}"
+    decoding="async"
+    {{ with .Title }}title="{{ . }}"{{ end }}
+  />
+</a>
+{{- end -}}
+{{- /* chomp trailing newline */ -}}

@@ -1,13 +1,27 @@
 {{ define "main" }}
-	<main>
-		{{ .Content }}
-		<h2>Recent posts</h2>
-		{{ $paginator := .Paginate (where .Site.RegularPages "Type" "in" .Site.Params.mainSections) }}
-		{{ range $paginator.Pages }}
-			{{ .Render "summary" }}
-			<br />
-		{{ end }}
-		{{ partial "pagination.html" . }}
-		<br />
-	</main>
+  <section class="home-hero">
+    {{ with .Site.Params.homepageHero }}
+      {{ with .image }}
+        <figure class="home-hero-image">
+          <img
+            src="{{ . | relURL }}"
+            alt="{{ $.Site.Params.homepageHero.alt | default "" }}"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </figure>
+      {{ end }}
+    {{ end }}
+    <div class="home-hero-copy">
+      {{ .Content }}
+    </div>
+  </section>
+  <section class="recent-posts" aria-labelledby="recent-posts-title">
+    <h2 id="recent-posts-title">Recent posts</h2>
+    {{ $paginator := .Paginate (where .Site.RegularPages "Type" "in" .Site.Params.mainSections) }}
+    {{ range $paginator.Pages }}
+      {{ .Render "summary" }}
+    {{ end }}
+    {{ partial "pagination.html" . }}
+  </section>
 {{ end }}
